@@ -16,7 +16,7 @@
               }
           }
 
-          .bottom-nav {
+          .home-nav {
               display: flex;
               justify-content: center;
               align-items: center;
@@ -25,7 +25,7 @@
               padding: 1.5em 1em;
           }
 
-          .bottom-nav a {
+          .home-nav a {
               color: rgba(255, 255, 255, 0.7);
               text-decoration: none;
               font-family: var(--font-body);
@@ -34,28 +34,28 @@
               white-space: nowrap;
           }
 
-          .bottom-nav a:hover {
+          .home-nav a:hover {
               color: rgba(255, 255, 255, 1);
           }
 
           @media (max-width: 640px) {
-              .bottom-nav {
+              .home-nav {
                   gap: 1.25em;
                   padding: 1.25em 0.75em;
               }
 
-              .bottom-nav a {
+              .home-nav a {
                   font-size: 0.8rem;
               }
           }
 
           @media (max-width: 480px) {
-              .bottom-nav {
+              .home-nav {
                   gap: 1em;
                   padding: 1em 0.5em;
               }
 
-              .bottom-nav a {
+              .home-nav a {
                   font-size: 0.75rem;
               }
           }
