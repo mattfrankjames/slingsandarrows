@@ -62,11 +62,5 @@
     "cloudinaryCloud": "mjtestrun",
     "heroPublicId": "v1738006890/hero_paeruh"
   },
-  "announcement": {
-    "_comment": "Set to null to hide the banner on the home page.",
-    "emoji": "\ud83d\udcbf",
-    "text": "Free show 12/12: The Record Space 8th Anniversary Party, 5pm",
-    "href": "/shows",
-    "linkLabel": "More Info"
-  }
+  "announcement": null
 }
