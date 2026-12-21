@@ -1,7 +1,8 @@
 {#
   The home page's shell, which is genuinely different rather than drifted: the
   masthead carries an announcement instead of the title, the title is the
-  page's own h1, and the navigation sits in the footer.
+  page's own h1, and the navigation sits in the footer. With no announcement
+  the masthead carries the navigation instead, so the links are at the top.
 
   It shares the head, the social icons and the skip link with every other page;
   only the arrangement differs. Extending base.njk and overriding would have
@@ -21,6 +22,14 @@
     <header class="p-4 text-white">
       <p>{{ site.announcement.emoji }}<strong>{{ site.announcement.text | safe }}</strong> <a href="{{ site.announcement.href }}">{{ site.announcement.linkLabel }}</a>{{ site.announcement.emoji }}</p>
     </header>
+    {% else %}
+    <header class="p-4 text-white">
+      <nav class="home-nav" aria-label="Site navigation">
+        {% for item in site.nav %}
+        <a href="{{ item.href }}">{{ item.label }}</a>
+        {% endfor %}
+      </nav>
+    </header>
     {% endif %}
 
     <main class="p-4 home" id="main-content">
@@ -34,11 +43,13 @@
     </main>
 
     <footer class="p-4 text-center text-white">
-      <nav class="bottom-nav" aria-label="Site navigation">
+      {% if site.announcement %}
+      <nav class="home-nav" aria-label="Site navigation">
         {% for item in site.nav %}
         <a href="{{ item.href }}">{{ item.label }}</a>
         {% endfor %}
       </nav>
+      {% endif %}
       <div style="display: flex;justify-content: space-between;width:100%;">
         <p>&copy; {{ buildYear }} {{ site.name }}</p>
         {% include "partials/social-icons.njk" %}
